@@ -1,6 +1,6 @@
-<x-layouts::auth :title="__('Register')">
+<x-layouts::auth title="Регистрация">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+        <x-auth-header title="Регистрация в MedLine" description="Заполните данные, чтобы записываться к врачу" />
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
@@ -9,31 +9,70 @@
             @csrf
             <!-- Name -->
             <flux:input
-                name="name"
-                :label="__('Name')"
-                :value="old('name')"
+                name="lastname"
+                label="Фамилия"
+                :value="old('lastname')"
                 type="text"
                 required
                 autofocus
-                autocomplete="name"
-                :placeholder="__('Full name')"
+                autocomplete="family-name"
             />
 
-            <!-- Email Address -->
+            <flux:input
+                name="firstname"
+                label="Имя"
+                :value="old('firstname')"
+                type="text"
+                required
+                autofocus
+                autocomplete="given-name"
+            />
+
+            <flux:input
+                name="middlename"
+                label="Отчество"
+                :value="old('middlename')"
+                type="text"
+                autofocus
+                autocomplete="additional-name"
+            />
+
+            <flux:input
+                name="tel"
+                label="Телефон"
+                :value="old('tel')"
+                type="tel"
+                required
+                autofocus
+                autocomplete="tel"
+            />
+
             <flux:input
                 name="email"
-                :label="__('Email address')"
+                label="Адрес электронной почты"
                 :value="old('email')"
                 type="email"
                 required
+                autofocus
                 autocomplete="email"
-                placeholder="email@example.com"
             />
+            <flux:input
+                name="login"
+                label="Логин"
+                :value="old('login')"
+                type="text"
+                required
+                autofocus
+                autocomplete="username"
+            />
+
+            <!-- Email Address -->
+            
 
             <!-- Password -->
             <flux:input
                 name="password"
-                :label="__('Password')"
+                :label="__('Пароль')"
                 type="password"
                 required
                 autocomplete="new-password"
@@ -45,7 +84,7 @@
             <!-- Confirm Password -->
             <flux:input
                 name="password_confirmation"
-                :label="__('Confirm password')"
+                :label="__('Повторите пароль')"
                 type="password"
                 required
                 autocomplete="new-password"
